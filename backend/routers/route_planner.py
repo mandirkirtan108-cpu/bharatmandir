@@ -759,6 +759,7 @@ async def ors_post(path: str, payload: dict[str, Any]) -> dict[str, Any]:
             },
         )
     if response.status_code >= 400:
+        print(f"OpenRouteService routing failed: HTTP {response.status_code}: {response.text[:500]}")
         raise HTTPException(status_code=502, detail=f"OpenRouteService error: {response.text}")
     return response.json()
 
