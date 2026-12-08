@@ -30,7 +30,7 @@ from pydantic import BaseModel
 
 router = APIRouter(prefix="/api/route", tags=["Route Planner"])
 
-ORS_BASE_URL = "https://api.openrouteservice.org"
+ORS_BASE_URL = "https://api.heigit.org"
 ORS_PROFILE_BY_MODE = {
     "car": "driving-car",
     "bike": "cycling-regular",
@@ -737,7 +737,7 @@ async def ors_get(path: str, params: dict[str, Any]) -> dict[str, Any]:
     api_key = get_ors_key()
     async with httpx.AsyncClient(timeout=20.0) as client:
         response = await client.get(
-            f"{ORS_BASE_URL}{path}",
+            f"{ORS_BASE_URL}/pelias/v1{path.removeprefix('/geocode')}",
             params=params,
             headers={"Authorization": api_key, "Accept": "application/json"},
         )
@@ -750,7 +750,7 @@ async def ors_post(path: str, payload: dict[str, Any]) -> dict[str, Any]:
     api_key = get_ors_key()
     async with httpx.AsyncClient(timeout=30.0) as client:
         response = await client.post(
-            f"{ORS_BASE_URL}{path}",
+           f"{ORS_BASE_URL}/openrouteservice{path}",
             json=payload,
             headers={
                 "Authorization": api_key,
